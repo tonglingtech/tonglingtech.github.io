@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>桐翎科技 / Tongling Tech — AI・クラウド・セキュリティ</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600&family=Syne:wght@400;700;800&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0a0f;
+    --paper: #f5f3ee;
+    --gold: #c8a96e;
+    --gold-light: #e8d5a8;
+    --teal: #2d9b8a;
+    --teal-light: #4dbdaa;
+    --coral: #d4614a;
+    --purple: #6b5ce7;
+    --muted: #8a8880;
+    --border: rgba(200,169,110,0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.5;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 24px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to bottom, rgba(10,10,15,0.95), transparent);
+  }
+
+  .nav-logo {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+  }
+  .nav-logo span { color: var(--paper); font-weight: 300; }
+
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 120px 60px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Geometric background grid */
+  .hero::after {
+    content: '';
+    position: absolute;
+    right: -100px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 600px;
+    height: 600px;
+    background:
+      radial-gradient(ellipse at 60% 40%, rgba(45,155,138,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse at 30% 70%, rgba(107,92,231,0.08) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .hero-grid-lines {
+    position: absolute;
+    right: 0; top: 0; bottom: 0;
+    width: 50%;
+    overflow: hidden;
+    opacity: 0.06;
+  }
+  .hero-grid-lines svg { width: 100%; height: 100%; }
+
+  .hero-left {
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(42px, 5vw, 68px);
+    font-weight: 300;
+    line-height: 1.2;
+    margin-bottom: 12px;
+    color: var(--paper);
+  }
+  .hero-title .accent {
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  .hero-subtitle-en {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 3.5vw, 46px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: rgba(245,243,238,0.15);
+    margin-bottom: 36px;
+    line-height: 1.1;
+  }
+
+  .hero-desc {
+    font-size: 15px;
+    line-height: 1.9;
+    color: rgba(245,243,238,0.65);
+    max-width: 440px;
+    margin-bottom: 48px;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    padding: 14px 32px;
+    background: var(--gold);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s;
+  }
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    padding: 14px 32px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s;
+  }
+  .btn-secondary:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .hero-right {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  /* Decorative stat cards */
+  .stat-cluster {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    max-width: 380px;
+  }
+
+  .stat-card {
+    background: rgba(245,243,238,0.04);
+    border: 1px solid var(--border);
+    padding: 28px 24px;
+    position: relative;
+    overflow: hidden;
+    animation: fadeUp 0.8s ease both;
+  }
+  .stat-card:nth-child(1) { animation-delay: 0.1s; }
+  .stat-card:nth-child(2) { animation-delay: 0.2s; grid-row: span 1; margin-top: 40px; }
+  .stat-card:nth-child(3) { animation-delay: 0.3s; }
+  .stat-card:nth-child(4) { animation-delay: 0.4s; margin-top: -40px; }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+    opacity: 0.4;
+  }
+
+  .stat-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 38px;
+    font-weight: 800;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 0;
+    overflow: hidden;
+    background: rgba(200,169,110,0.04);
+  }
+  .marquee-track {
+    display: flex;
+    gap: 60px;
+    width: max-content;
+    animation: marquee 28s linear infinite;
+  }
+  .marquee-item {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.25em;
+    color: var(--muted);
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 60px;
+  }
+  .marquee-item::after {
+    content: '◆';
+    color: var(--gold);
+    font-size: 8px;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* ── SECTION WRAPPER ── */
+  .section {
+    padding: 120px 60px;
+    position: relative;
+  }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 300;
+    line-height: 1.25;
+    margin-bottom: 20px;
+  }
+
+  .section-desc {
+    font-size: 15px;
+    line-height: 1.9;
+    color: rgba(245,243,238,0.55);
+    max-width: 560px;
+  }
+
+  /* ── SERVICES ── */
+  .services-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: end;
+    margin-bottom: 80px;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .service-card {
+    background: var(--ink);
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.4s;
+  }
+  .service-card:hover {
+    background: rgba(245,243,238,0.03);
+  }
+
+  .service-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .service-card.ai::after    { background: var(--purple); }
+  .service-card.cloud::after { background: var(--teal); }
+  .service-card.sec::after   { background: var(--coral); }
+  .service-card:hover::after { transform: scaleX(1); }
+
+  .service-icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 32px;
+    position: relative;
+  }
+
+  .service-num {
+    position: absolute;
+    top: 40px; right: 40px;
+    font-family: 'Syne', sans-serif;
+    font-size: 72px;
+    font-weight: 800;
+    color: rgba(245,243,238,0.03);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .service-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 22px;
+    font-weight: 400;
+    margin-bottom: 8px;
+  }
+  .service-title-en {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+
+  .service-desc {
+    font-size: 14px;
+    line-height: 1.85;
+    color: rgba(245,243,238,0.55);
+    margin-bottom: 32px;
+  }
+
+  .service-price {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+  .service-price span {
+    font-size: 11px;
+    color: var(--muted);
+    margin-left: 4px;
+  }
+
+  .service-features {
+    list-style: none;
+    margin-top: 20px;
+  }
+  .service-features li {
+    font-size: 13px;
+    color: rgba(245,243,238,0.5);
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(245,243,238,0.06);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .service-features li::before {
+    content: '';
+    display: block;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+    opacity: 0.6;
+  }
+
+  /* ── APPROACH ── */
+  .approach {
+    background: rgba(245,243,238,0.02);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .approach-inner {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .approach-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .approach-step {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 24px;
+    padding: 36px 0;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+  .approach-step:first-child { padding-top: 0; }
+  .approach-step:last-child { border-bottom: none; }
+
+  .step-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    padding-top: 4px;
+  }
+
+  .step-content h3 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 18px;
+    font-weight: 400;
+    margin-bottom: 10px;
+  }
+  .step-content p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: rgba(245,243,238,0.5);
+  }
+
+  /* ── WHY SECTION ── */
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    margin-top: 64px;
+  }
+
+  .why-item {
+    border-top: 1px solid var(--border);
+    padding-top: 28px;
+  }
+
+  .why-icon {
+    font-size: 28px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .why-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 16px;
+    font-weight: 400;
+    margin-bottom: 10px;
+  }
+
+  .why-desc {
+    font-size: 13px;
+    line-height: 1.8;
+    color: rgba(245,243,238,0.45);
+  }
+
+  /* ── ROADMAP ── */
+  .roadmap {
+    background: var(--ink);
+  }
+
+  .roadmap-timeline {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    margin-top: 64px;
+    border: 1px solid var(--border);
+  }
+
+  .roadmap-phase {
+    background: var(--ink);
+    padding: 48px 36px;
+    position: relative;
+  }
+
+  .phase-tag {
+    display: inline-block;
+    padding: 4px 12px;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    margin-bottom: 20px;
+    font-family: 'Syne', sans-serif;
+  }
+  .phase-tag.p1 { background: rgba(107,92,231,0.15); color: #a99eff; border: 1px solid rgba(107,92,231,0.3); }
+  .phase-tag.p2 { background: rgba(45,155,138,0.15); color: #6dd4c4; border: 1px solid rgba(45,155,138,0.3); }
+  .phase-tag.p3 { background: rgba(200,169,110,0.15); color: var(--gold); border: 1px solid var(--border); }
+
+  .phase-period {
+    font-family: 'Syne', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    color: rgba(245,243,238,0.06);
+    position: absolute;
+    top: 40px; right: 36px;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .phase-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 20px;
+    font-weight: 400;
+    margin-bottom: 6px;
+  }
+  .phase-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 28px;
+    letter-spacing: 0.1em;
+  }
+
+  .phase-goals {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .phase-goals li {
+    font-size: 13px;
+    color: rgba(245,243,238,0.55);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.6;
+  }
+  .phase-goals li::before {
+    content: '→';
+    color: var(--gold);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── CONTACT ── */
+  .contact {
+    background: linear-gradient(135deg, rgba(45,155,138,0.06), rgba(107,92,231,0.06));
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 120px 60px;
+  }
+
+  .contact-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 300;
+    margin-bottom: 16px;
+  }
+  .contact-title em {
+    font-style: normal;
+    color: var(--gold);
+  }
+
+  .contact-sub {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 48px;
+    letter-spacing: 0.08em;
+  }
+
+  .contact-info {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    flex-wrap: wrap;
+    margin-top: 64px;
+    padding-top: 64px;
+    border-top: 1px solid var(--border);
+  }
+
+  .contact-item {
+    text-align: center;
+  }
+  .contact-item-label {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .contact-item-value {
+    font-size: 15px;
+    color: var(--paper);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 40px 60px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-logo {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 16px;
+    color: var(--gold);
+  }
+
+  .footer-copy {
+    font-size: 11px;
+    color: rgba(245,243,238,0.25);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── DIVIDER ── */
+  .gold-line {
+    width: 40px;
+    height: 2px;
+    background: var(--gold);
+    margin: 0 auto 48px;
+    opacity: 0.5;
+  }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 100px 24px 60px; }
+    .hero-right { display: none; }
+    .section { padding: 80px 24px; }
+    .services-header { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr; }
+    .approach-inner { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr 1fr; }
+    .roadmap-timeline { grid-template-columns: 1fr; }
+    .contact-info { gap: 32px; }
+    footer { flex-direction: column; gap: 16px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">桐翎<span>科技</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">サービス</a></li>
+    <li><a href="#approach">アプローチ</a></li>
+    <li><a href="#roadmap">ロードマップ</a></li>
+    <li><a href="#contact">お問い合わせ</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid-lines">
+    <svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+          <path d="M 60 0 L 0 0 0 60" fill="none" stroke="white" stroke-width="0.5"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#grid)"/>
+    </svg>
+  </div>
+
+  <div class="hero-left">
+    <div class="hero-eyebrow">上海桐翎科技有限公司</div>
+    <h1 class="hero-title">
+      日本企業の<br>
+      <span class="accent">デジタル変革</span>を<br>
+      共に実現する
+    </h1>
+    <div class="hero-subtitle-en">AI · Cloud · Security</div>
+    <p class="hero-desc">
+      上海を拠点に、AIエンジニアリング・クラウド構築・サイバーセキュリティの三軸で、日本企業のDX推進を高品質・高効率に支援します。桥渡しは技術だけではなく、信頼そのものです。
+    </p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">お問い合わせ</a>
+      <a href="#services" class="btn-secondary">サービス詳細</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="stat-cluster">
+      <div class="stat-card">
+        <div class="stat-number">¥120万</div>
+        <div class="stat-label">AIエンジニア<br>月額単価</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">3</div>
+        <div class="stat-label">コア技術<br>領域</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">1h</div>
+        <div class="stat-label">日本との<br>時差</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">当日</div>
+        <div class="stat-label">メール<br>レスポンス</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item">AI APPLICATION DEVELOPMENT</div>
+    <div class="marquee-item">RAG KNOWLEDGE BASE</div>
+    <div class="marquee-item">AWS / GCP / AZURE</div>
+    <div class="marquee-item">ZERO TRUST SECURITY</div>
+    <div class="marquee-item">DEVOPS / SRE</div>
+    <div class="marquee-item">PENETRATION TESTING</div>
+    <div class="marquee-item">AI AGENT DEVELOPMENT</div>
+    <div class="marquee-item">ISMS COMPLIANCE</div>
+    <div class="marquee-item">AI APPLICATION DEVELOPMENT</div>
+    <div class="marquee-item">RAG KNOWLEDGE BASE</div>
+    <div class="marquee-item">AWS / GCP / AZURE</div>
+    <div class="marquee-item">ZERO TRUST SECURITY</div>
+    <div class="marquee-item">DEVOPS / SRE</div>
+    <div class="marquee-item">PENETRATION TESTING</div>
+    <div class="marquee-item">AI AGENT DEVELOPMENT</div>
+    <div class="marquee-item">ISMS COMPLIANCE</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="services-header reveal">
+    <div>
+      <div class="section-label">Service</div>
+      <h2 class="section-title">三つの<br>コア領域</h2>
+    </div>
+    <p class="section-desc">
+      AIエンジニアリング・クラウドエンジニアリング・ネットワークセキュリティの三軸は、互いに補完し合い、お客様のDX推進を包括的に支えます。単独でも、組み合わせでも、最適なご提案が可能です。
+    </p>
+  </div>
+
+  <div class="services-grid reveal">
+
+    <!-- AI -->
+    <div class="service-card ai">
+      <div class="service-num">01</div>
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none">
+        <circle cx="24" cy="24" r="10" stroke="#6b5ce7" stroke-width="1.5" opacity="0.6"/>
+        <circle cx="24" cy="24" r="4" fill="#6b5ce7" opacity="0.8"/>
+        <line x1="24" y1="4" x2="24" y2="14" stroke="#6b5ce7" stroke-width="1" opacity="0.4"/>
+        <line x1="24" y1="34" x2="24" y2="44" stroke="#6b5ce7" stroke-width="1" opacity="0.4"/>
+        <line x1="4" y1="24" x2="14" y2="24" stroke="#6b5ce7" stroke-width="1" opacity="0.4"/>
+        <line x1="34" y1="24" x2="44" y2="24" stroke="#6b5ce7" stroke-width="1" opacity="0.4"/>
+        <line x1="10" y1="10" x2="17" y2="17" stroke="#6b5ce7" stroke-width="1" opacity="0.3"/>
+        <line x1="31" y1="31" x2="38" y2="38" stroke="#6b5ce7" stroke-width="1" opacity="0.3"/>
+        <line x1="38" y1="10" x2="31" y2="17" stroke="#6b5ce7" stroke-width="1" opacity="0.3"/>
+        <line x1="17" y1="31" x2="10" y2="38" stroke="#6b5ce7" stroke-width="1" opacity="0.3"/>
+      </svg>
+      <div class="service-title">AIエンジニアリング</div>
+      <div class="service-title-en">AI ENGINEERING</div>
+      <p class="service-desc">生成AIの実業務への実装を一気通貫でサポート。RAGシステムから自律型AIエージェントまで、貴社固有の課題に合わせた高品質なAIアプリケーションを開発します。</p>
+      <div class="service-price">¥100万〜120万<span>/ 月</span></div>
+      <ul class="service-features">
+        <li>生成AI・LLMアプリケーション開発</li>
+        <li>RAG型社内知識ベース構築</li>
+        <li>業務プロセス自動化（AI+RPA）</li>
+        <li>AIエージェント開発</li>
+      </ul>
+    </div>
+
+    <!-- Cloud -->
+    <div class="service-card cloud">
+      <div class="service-num">02</div>
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none">
+        <path d="M8 32 Q8 22 18 20 Q16 8 28 8 Q38 8 38 18 Q44 18 44 26 Q44 32 36 32Z" stroke="#2d9b8a" stroke-width="1.5" opacity="0.7" fill="none"/>
+        <line x1="20" y1="38" x2="20" y2="32" stroke="#2d9b8a" stroke-width="1" opacity="0.5"/>
+        <line x1="28" y1="42" x2="28" y2="32" stroke="#2d9b8a" stroke-width="1" opacity="0.5"/>
+        <line x1="36" y1="38" x2="36" y2="32" stroke="#2d9b8a" stroke-width="1" opacity="0.5"/>
+        <circle cx="20" cy="40" r="2" fill="#2d9b8a" opacity="0.6"/>
+        <circle cx="28" cy="44" r="2" fill="#2d9b8a" opacity="0.6"/>
+        <circle cx="36" cy="40" r="2" fill="#2d9b8a" opacity="0.6"/>
+      </svg>
+      <div class="service-title">クラウドエンジニアリング</div>
+      <div class="service-title-en">CLOUD ENGINEERING</div>
+      <p class="service-desc">AWS・GCP・Azureを活用したクラウド移行から運用最適化まで対応。DevOps体制の構築やInfrastructure as Codeによる効率的なインフラ管理を実現します。</p>
+      <div class="service-price">¥100万〜130万<span>/ 月</span></div>
+      <ul class="service-features">
+        <li>クラウドアーキテクチャ設計・移行</li>
+        <li>DevOps / CI-CD パイプライン構築</li>
+        <li>Terraform IaC 実装</li>
+        <li>コスト最適化コンサルティング</li>
+      </ul>
+    </div>
+
+    <!-- Security -->
+    <div class="service-card sec">
+      <div class="service-num">03</div>
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none">
+        <path d="M24 4 L40 12 L40 26 Q40 38 24 44 Q8 38 8 26 L8 12 Z" stroke="#d4614a" stroke-width="1.5" opacity="0.7" fill="none"/>
+        <polyline points="16,24 21,30 32,18" stroke="#d4614a" stroke-width="1.5" opacity="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="service-title">ネットワークセキュリティ</div>
+      <div class="service-title-en">CYBER SECURITY</div>
+      <p class="service-desc">増大するサイバー脅威から企業を守る包括的なセキュリティサービス。設計段階からセキュリティを組み込み、ISMSやゼロトラストアーキテクチャの実装を支援します。</p>
+      <div class="service-price">¥80万〜100万<span>/ 月</span></div>
+      <ul class="service-features">
+        <li>セキュリティアーキテクチャ評価・設計</li>
+        <li>ゼロトラストアーキテクチャ実装</li>
+        <li>ペネトレーションテスト</li>
+        <li>ISMS / ISO27001 コンプライアンス支援</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section class="section approach" id="approach">
+  <div class="approach-inner">
+    <div class="reveal">
+      <div class="section-label">Approach</div>
+      <h2 class="section-title">なぜ<br>桐翎科技か</h2>
+      <p class="section-desc" style="margin-top:20px">
+        日本市場への深い理解と、上海のIT開発力を組み合わせた独自の強みで、高品質・高効率なサービスを提供します。
+      </p>
+    </div>
+
+    <div class="approach-steps reveal">
+      <div class="approach-step">
+        <div class="step-num">01</div>
+        <div class="step-content">
+          <h3>日本語対応のブリッジエンジニア</h3>
+          <p>N2以上の技術系ブリッジマネージャーが常駐し、日本語での要件定義・設計書対応・進捗報告を徹底します。言語の壁を超えた透明なコミュニケーションを実現します。</p>
+        </div>
+      </div>
+      <div class="approach-step">
+        <div class="step-num">02</div>
+        <div class="step-content">
+          <h3>日本品質の納品標準</h3>
+          <p>基本設計書・詳細設計書・テスト報告書を含む完全な納品物セットを標準提供。日本のシステム開発慣行に沿ったドキュメント体系で、安心してご確認いただけます。</p>
+        </div>
+      </div>
+      <div class="approach-step">
+        <div class="step-num">03</div>
+        <div class="step-content">
+          <h3>マイルストーン制の透明な進行</h3>
+          <p>プロジェクトを明確なフェーズに分け、各マイルストーンでの検収・支払いを基本とします。リスクを早期に共有し、「締め切り直前の報告」は行いません。</p>
+        </div>
+      </div>
+      <div class="approach-step">
+        <div class="step-num">04</div>
+        <div class="step-content">
+          <h3>情報セキュリティの徹底</h3>
+          <p>ISMS準拠の情報管理体制を構築済み。お客様のデータを厳格に保護し、中国の個人情報保護法および日本のガイドラインに完全対応しています。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="section">
+  <div class="reveal">
+    <div class="section-label">Strength</div>
+    <h2 class="section-title">私たちの強み</h2>
+  </div>
+  <div class="why-grid reveal">
+    <div class="why-item">
+      <svg class="why-icon" width="32" height="32" viewBox="0 0 32 32" fill="none">
+        <circle cx="16" cy="16" r="12" stroke="var(--gold)" stroke-width="1" opacity="0.6"/>
+        <text x="16" y="21" text-anchor="middle" font-size="14" fill="var(--gold)">🕐</text>
+      </svg>
+      <div class="why-title">1時間の時差</div>
+      <p class="why-desc">上海と日本の時差はわずか1時間。リアルタイムに近いコミュニケーションが可能で、急な要件変更にも迅速に対応できます。</p>
+    </div>
+    <div class="why-item">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+        <rect x="4" y="8" width="24" height="18" rx="3" stroke="var(--gold)" stroke-width="1" opacity="0.6"/>
+        <line x1="10" y1="14" x2="22" y2="14" stroke="var(--gold)" stroke-width="1" opacity="0.4"/>
+        <line x1="10" y1="18" x2="18" y2="18" stroke="var(--gold)" stroke-width="1" opacity="0.4"/>
+      </svg>
+      <div class="why-title">完全日文対応</div>
+      <p class="why-desc">RFP読解から要件定義書・設計書の作成まで、すべて日本語で対応。お客様側に翻訳コストは発生しません。</p>
+    </div>
+    <div class="why-item">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+        <polygon points="16,4 28,12 28,26 4,26 4,12" stroke="var(--gold)" stroke-width="1" opacity="0.6" fill="none"/>
+        <polyline points="10,19 14,23 22,13" stroke="var(--gold)" stroke-width="1.5" opacity="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="why-title">三領域のシナジー</div>
+      <p class="why-desc">AI・クラウド・セキュリティを一社で提供するため、設計段階から三者の知見を統合。分断のない一貫したDX支援が実現します。</p>
+    </div>
+    <div class="why-item">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+        <circle cx="16" cy="12" r="5" stroke="var(--gold)" stroke-width="1" opacity="0.6"/>
+        <path d="M6 28 Q6 20 16 20 Q26 20 26 28" stroke="var(--gold)" stroke-width="1" opacity="0.6" fill="none"/>
+      </svg>
+      <div class="why-title">長期パートナーシップ</div>
+      <p class="why-desc">日本企業との信頼関係を最重視。一度ご採用いただいた企業様とは5〜10年単位でのパートナー関係を目指します。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="section roadmap" id="roadmap">
+  <div class="reveal">
+    <div class="section-label">Roadmap</div>
+    <h2 class="section-title">成長への<br>ロードマップ</h2>
+  </div>
+
+  <div class="roadmap-timeline reveal">
+    <div class="roadmap-phase">
+      <div class="phase-period">01</div>
+      <div class="phase-tag p1">Phase 01</div>
+      <div class="phase-title">基盤確立期</div>
+      <div class="phase-sub">創業〜1年目</div>
+      <ul class="phase-goals">
+        <li>日本人脈を活性化し、初の有料顧客を獲得</li>
+        <li>ブリッジエンジニア・PM体制の確立</li>
+        <li>クラウド／フルスタック案件で安定収益を確保</li>
+        <li>3〜5社の顧客ポートフォリオを構築</li>
+      </ul>
+    </div>
+    <div class="roadmap-phase">
+      <div class="phase-period">02</div>
+      <div class="phase-tag p2">Phase 02</div>
+      <div class="phase-title">AI転換・拡大期</div>
+      <div class="phase-sub">1〜3年目</div>
+      <ul class="phase-goals">
+        <li>AI開発案件を主力ラインナップに移行</li>
+        <li>セキュリティサービスを正式にローンチ</li>
+        <li>高新技術企業・専精特新の認定申請</li>
+        <li>日本パートナー企業との提携を強化</li>
+      </ul>
+    </div>
+    <div class="roadmap-phase">
+      <div class="phase-period">03</div>
+      <div class="phase-tag p3">Phase 03</div>
+      <div class="phase-title">ブランド確立・国際展開</div>
+      <div class="phase-sub">3年目〜</div>
+      <ul class="phase-goals">
+        <li>対日DX支援の専門ブランドとして認知獲得</li>
+        <li>SAP・セキュリティコンサルで最高単価帯へ</li>
+        <li>SaaS型プロダクトの開発・提供を検討</li>
+        <li>日本オフィス開設・現地法人設立</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact" id="contact">
+  <div class="gold-line"></div>
+  <h2 class="contact-title reveal">
+    日本企業の<em>DX</em>を、<br>共に前進させましょう
+  </h2>
+  <p class="contact-sub reveal">お気軽にご相談ください。当日中にご返信いたします。</p>
+  <div class="reveal">
+    <a href="mailto:tonglingtech@gmail.com" class="btn-primary" style="font-size:14px; padding: 16px 48px;">
+      お問い合わせ · 联系我们
+    </a>
+  </div>
+
+  <div class="contact-info reveal">
+    <div class="contact-item">
+      <div class="contact-item-label">Company</div>
+      <div class="contact-item-value">上海桐翎科技有限公司</div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-item-label">Location</div>
+      <div class="contact-item-value">上海市</div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-item-label">Services</div>
+      <div class="contact-item-value">AI · Cloud · Security</div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-item-label">Response</div>
+      <div class="contact-item-value">当日返信</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">桐翎科技</div>
+  <div class="footer-copy">© 2025 上海桐翎科技有限公司. All rights reserved.</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Hero elements animate on load
+  document.querySelectorAll('.hero-left > *').forEach((el, i) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+    el.style.transitionDelay = (i * 0.12) + 's';
+    setTimeout(() => {
+      el.style.opacity = '1';
+      el.style.transform = 'none';
+    }, 100);
+  });
+</script>
+</body>
+</html>
